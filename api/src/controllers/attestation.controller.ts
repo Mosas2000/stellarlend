@@ -68,6 +68,15 @@ class AttestationController {
     }
   }
 
+  async getSignerMetadata(req: Request, res: Response): Promise<void> {
+    try {
+      const metadata = attestationSignerService.getMetadata();
+      res.json({ success: true, data: metadata });
+    } catch (error) {
+      this.handleError(res, error, 'Failed to get signer metadata');
+    }
+  }
+
   private handleError(res: Response, error: unknown, fallback: string): void {
     if (error instanceof ValidationError) {
       res.status(400).json({

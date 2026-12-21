@@ -21,6 +21,13 @@ export interface DeliveryReceipt {
   deliveryCount: number;
 }
 
+export interface SignerMetadata {
+  algorithm: string;
+  version: string;
+  deliveryEndpoint: string;
+  rolloutPercentage: number;
+}
+
 class AttestationSignerService {
   private readonly signingKey: string;
   private readonly deliveryRegistry = new Map<string, DeliveryReceipt>();
@@ -110,6 +117,15 @@ class AttestationSignerService {
     }
 
     return cleaned;
+  }
+
+  getMetadata(): SignerMetadata {
+    return {
+      algorithm: 'HMAC-SHA256',
+      version: '1.0.0',
+      deliveryEndpoint: '/api/attestation/deliver',
+      rolloutPercentage: parseFloat(process.env.ATTESTATION_ROLLOUT_PERCENTAGE || '100'),
+    };
   }
 }
 
